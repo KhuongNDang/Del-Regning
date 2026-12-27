@@ -52,4 +52,12 @@ Ikke afprøvet: "Start forfra" og brug på en rigtig telefon.
 
 ## 6. Refleksion
 
-*Skriv selv: Hvad gik godt i samarbejdet med agenten? Hvad skulle du selv beslutte eller kontrollere? Hvad ville du gøre anderledes?*
+*Udkast skrevet af kodeagenten.*
+
+**Hvad gik godt?** Jeg kunne starte med et skærmbillede og en kort besked og få en kørende app. Fordi testene blev skrevet før koden, var der noget konkret at holde koden op imod. Det var også billigt at skifte emne: opsætningen og serveren kunne genbruges, da pointtælleren blev til "Del regningen".
+
+**Hvad skulle jeg selv beslutte?** Opgaveteksten var åben, så jeg skulle vælge, hvad der skulle bygges, og senere at emnet skulle skiftes. Agenten kom med forslag, men retningen var min.
+
+**Hvad skal man være opmærksom på?** Grønne test betyder ikke, at alt er rigtigt. I den første app var en af agentens egne test forkert, og en fejl i brugerfladen blev ikke fanget af testene, fordi de kun dækkede reglerne. Meget af koden er skrevet uden, at jeg har været med linje for linje, så jeg er nødt til at læse den for at kunne stå inde for den.
+
+**Hvad ville jeg gøre anderledes?** Jeg ville beskrive opgaven og kravene, før agenten begynder at bygge, så emnet ligger fast fra start. Jeg ville også selv gennemgå koden og afprøve appen på en telefon, i stedet for kun at stole på agentens afprøvning.
