@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Del regningen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Del regningen</h1>
+
+    <section>
+      <h2>Hvem er med?</h2>
+      <form id="person-form" class="row">
+        <input id="person" aria-label="Navn" placeholder="Navn" maxlength="30" autocomplete="off">
+        <button>Tilføj</button>
+      </form>
+      <p id="people"></p>
+    </section>
+
+    <section>
+      <h2>Ny udgift</h2>
+      <form id="expense-form">
+        <input id="description" aria-label="Hvad" placeholder="Hvad? fx pizza" maxlength="60" autocomplete="off">
+        <input id="amount" aria-label="Beløb i kroner" placeholder="Beløb i kr." inputmode="decimal" autocomplete="off">
+        <label>Betalt af <select id="payer"></select></label>
+        <fieldset>
+          <legend>Deles mellem</legend>
+          <div id="participants"></div>
+        </fieldset>
+        <button id="add-expense">Tilføj udgift</button>
+        <p id="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Udgifter</h2>
+      <ul id="expenses"></ul>
+    </section>
+
+    <section>
+      <h2>Hvem skylder hvem?</h2>
+      <ul id="transfers"></ul>
+    </section>
+
+    <button id="reset">Start forfra</button>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
