@@ -21,8 +21,19 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, ...children: (Node 
   return element;
 }
 
+function withClass<E extends HTMLElement>(element: E, className: string) {
+  element.className = className;
+  return element;
+}
+
+const emptyRow = (text: string) => withClass(node("li", text), "empty");
+
 function renderPeople() {
-  el("people").textContent = state.people.join(", ") || "Tilføj mindst to personer.";
+  el("people").replaceChildren(
+    ...(state.people.length
+      ? state.people.map((name) => withClass(node("span", name), "chip"))
+      : [withClass(node("span", "Tilføj mindst to personer."), "empty")]),
+  );
 
   payer.replaceChildren(...state.people.map((name) => new Option(name)));
   el("participants").replaceChildren(
@@ -31,31 +42,36 @@ function renderPeople() {
       box.type = "checkbox";
       box.value = name;
       box.checked = true;
-      return node("label", box, ` ${name}`);
+      return withClass(node("label", box, name), "chip");
     }),
   );
   el<HTMLButtonElement>("add-expense").disabled = state.people.length < 2;
 }
 
 function renderResults() {
+  el("total").textContent = formatAmount(state.expenses.reduce((sum, expense) => sum + expense.amount, 0));
+
   el("expenses").replaceChildren(
-    ...state.expenses.map((expense, i) => {
-      const remove = node("button", "Slet");
-      remove.addEventListener("click", () => {
-        state.expenses.splice(i, 1);
-        save();
-        renderResults();
-      });
-      const text = `${expense.description}: ${formatAmount(expense.amount)} (${expense.payer} → ${expense.participants.join(", ")})`;
-      return node("li", node("span", text), remove);
-    }),
+    ...(state.expenses.length
+      ? state.expenses.map((expense, i) => {
+          const remove = withClass(node("button", "×"), "remove");
+          remove.setAttribute("aria-label", `Slet ${expense.description}`);
+          remove.addEventListener("click", () => {
+            state.expenses.splice(i, 1);
+            save();
+            renderResults();
+          });
+          const details = node("small", `${expense.payer} betalte · deles mellem ${expense.participants.join(", ")}`);
+          return node("li", node("span", expense.description, details), node("strong", formatAmount(expense.amount)), remove);
+        })
+      : [emptyRow("Ingen udgifter endnu.")]),
   );
 
   const transfers = settle(balances(state.people, state.expenses));
   el("transfers").replaceChildren(
     ...(transfers.length
-      ? transfers.map((t) => node("li", `${t.from} skylder ${t.to}`, node("strong", formatAmount(t.amount))))
-      : [node("li", "Ingen skylder noget.")]),
+      ? transfers.map((t) => node("li", node("span", `${t.from} skylder ${t.to}`), node("strong", formatAmount(t.amount))))
+      : [emptyRow("Ingen skylder noget.")]),
   );
 }
 

@@ -50,6 +50,10 @@ Agenten tilføjede tre personer (et dobbelt navn blev afvist) og to udgifter, pr
 
 Ikke afprøvet: "Start forfra" og brug på en rigtig telefon.
 
+## Senere: nyt design
+
+Jeg bad agenten om et mere moderne udseende. Siden fik kort i to kolonner (én på telefon), et samlet beløb og lyst og mørkt tema. Beregningerne blev ikke ændret, og de 8 test bestod stadig. Agenten så designet igennem i browseren på computer- og mobilbredde.
+
 ## 6. Refleksion
 
 *Udkast skrevet af kodeagenten.*
