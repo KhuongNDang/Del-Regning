@@ -2,6 +2,8 @@
 
 Skriv, hvem der er med, og hvem der har betalt hvad. Appen viser, hvem der skylder hvem.
 
+**Prøv appen:** https://khuongndang.github.io/Del-Regning/
+
 ```powershell
 npm install
 npm start
